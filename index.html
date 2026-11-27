@@ -29,6 +29,9 @@
             --text-sub: #94a3b8;
             --glow: rgba(56, 189, 248, 0.3);
             --purple: #a855f7;
+            --purple-glow: rgba(168, 85, 247, 0.4);
+            --green: #10b981;
+            --red: #ef4444;
         }
 
         * {
@@ -324,7 +327,7 @@
             padding: 12px 18px;
             border-radius: 12px;
             margin-top: 12px;
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.12);
             cursor: pointer;
             transition: all 0.3s ease;
             text-transform: uppercase;
@@ -335,6 +338,34 @@
         .btn-link:hover, .btn-action:hover {
             box-shadow: 0 0 20px var(--glow);
             transform: translateY(-2px);
+        }
+
+        /* Category Button Accents */
+        .btn-game {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        .btn-game:hover {
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
+        }
+
+        .btn-hardware {
+            background: linear-gradient(135deg, #f59e0b, #b45309);
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+
+        .btn-hardware:hover {
+            box-shadow: 0 0 22px var(--gold-glow);
+        }
+
+        .btn-edu {
+            background: linear-gradient(135deg, #a855f7, #4f46e5);
+            border-color: rgba(168, 85, 247, 0.5);
+        }
+
+        .btn-edu:hover {
+            box-shadow: 0 0 22px var(--purple-glow);
         }
 
         .project-links-grid {
@@ -349,10 +380,40 @@
         }
 
         .sub-section-label {
-            margin-top: 16px;
-            margin-bottom: 4px;
+            margin-top: 18px;
+            margin-bottom: 6px;
             color: #f8fafc;
             font-weight: 600;
+        }
+
+        .category-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .badge-game {
+            color: var(--cyan);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+
+        .badge-hardware {
+            color: var(--gold);
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+
+        .badge-edu {
+            color: #d8b4fe;
+            background: rgba(168, 85, 247, 0.14);
+            border: 1px solid rgba(168, 85, 247, 0.4);
         }
 
         .interactive-section {
@@ -388,8 +449,46 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
+        /* Enhanced Quiz Styles */
+        .quiz-meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75em;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+        }
+
+        .quiz-progress-track {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cyan), var(--purple), var(--gold));
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .quiz-question-text {
+            margin-bottom: 14px;
+            font-weight: 700;
+            font-size: 0.98em;
+            line-height: 1.5;
+            color: #ffffff;
+        }
+
         .quiz-opt-btn {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 12px;
             width: 100%;
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -401,12 +500,132 @@
             cursor: pointer;
             font-family: inherit;
             font-size: 0.9em;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
         }
 
-        .quiz-opt-btn:hover {
+        .quiz-opt-btn:hover:not(:disabled) {
             background: rgba(56, 189, 248, 0.15);
             border-color: var(--cyan);
+            transform: translateX(3px);
+        }
+
+        .quiz-opt-btn:disabled {
+            cursor: default;
+        }
+
+        .quiz-opt-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--cyan);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8em;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .quiz-opt-btn.opt-correct {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: var(--green);
+            color: #ecfdf5;
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.25);
+        }
+
+        .quiz-opt-btn.opt-correct .quiz-opt-letter {
+            background: var(--green);
+            border-color: var(--green);
+            color: #022c22;
+        }
+
+        .quiz-opt-btn.opt-wrong {
+            background: rgba(239, 68, 68, 0.18);
+            border-color: var(--red);
+            color: #fef2f2;
+        }
+
+        .quiz-opt-btn.opt-wrong .quiz-opt-letter {
+            background: var(--red);
+            border-color: var(--red);
+            color: #ffffff;
+        }
+
+        .quiz-opt-btn.opt-dimmed {
+            opacity: 0.45;
+        }
+
+        .quiz-feedback-box {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 0.86em;
+            line-height: 1.5;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(2, 2, 8, 0.65);
+        }
+
+        .quiz-feedback-box.fb-correct {
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #a7f3d0;
+        }
+
+        .quiz-feedback-box.fb-wrong {
+            border-color: rgba(239, 68, 68, 0.5);
+            color: #fecaca;
+        }
+
+        .quiz-summary-card {
+            text-align: center;
+            padding: 16px 12px;
+            background: rgba(2, 2, 8, 0.65);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 16px;
+        }
+
+        .quiz-rank-badge {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78em;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .quiz-stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 14px 0 6px 0;
+        }
+
+        .quiz-stat-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 10px 6px;
+        }
+
+        .quiz-stat-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.15em;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .quiz-stat-lbl {
+            font-size: 0.68em;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            margin-top: 2px;
         }
 
         .game-desc {
@@ -619,33 +838,38 @@
                     <div class="card-title">Our Work & Software Projects</div>
                 </div>
                 <div class="card-text">
-                    Explore our active software developments, interactive games, and artificial intelligence prototypes built directly under the Ahmed AI umbrella.
-                    <div class="project-links-grid">
-                        <a href="https://ahmedramyshafik.com/easy-collector/" target="_blank" class="btn-link">
-                            🎮 Launch Easy Collector Game 🚀
-                        </a>
-                        <a href="https://ahmedramyshafik.github.io/snake/" target="_blank" class="btn-link">
-                            🐍 Launch Snake Game
+                    <div style="margin-top: 4px;">
+                        <span class="category-badge badge-game">Interactive Games</span>
+                        <p>Explore our active software developments, interactive games, and artificial intelligence prototypes built directly under the Ahmed AI umbrella:</p>
+                        <div class="project-links-grid">
+                            <a href="https://ahmedramyshafik.com/easy-collector/" target="_blank" class="btn-link btn-game">
+                                🎮 Launch Easy Collector Game 🚀
+                            </a>
+                            <a href="https://ahmedramyshafik.github.io/snake/" target="_blank" class="btn-link btn-game">
+                                🐍 Launch Snake Game
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="sub-section-label">
+                        <span class="category-badge badge-hardware">Hardware & Smart Devices</span>
+                        <p style="font-weight: 400; color: #cbd5e1;">Our work doesn't stop at programming games—we also engineer smart electronic devices and hardware systems, including smart variable fans and automated monorails:</p>
+                        <a href="https://ahmedramyshafik.github.io/smart-fan/" target="_blank" class="btn-link btn-hardware">
+                            🌀 Explore Smart Fan Project
                         </a>
                     </div>
 
-                    <p class="sub-section-label">
-                        Our work doesn't stop at programming games—we also engineer smart electronic devices and hardware systems, including smart variable fans and automated monorails:
-                    </p>
-                    <a href="https://ahmedramyshafik.github.io/smart-fan/" target="_blank" class="btn-link">
-                        🌀 Explore Smart Fan Project
-                    </a>
-
-                    <p class="sub-section-label">
-                        In addition, we build helpful and educational websites to make science and daily tools accessible:
-                    </p>
-                    <div class="project-links-grid">
-                        <a href="https://ahmedramyshafik.github.io/ohm/" target="_blank" class="btn-link">
-                            ⚡ Ohm's Law Educational Tool
-                        </a>
-                        <a href="https://ahmedramyshafik.github.io/weather/" target="_blank" class="btn-link">
-                            🌦️ Weather Forecast Web App
-                        </a>
+                    <div class="sub-section-label">
+                        <span class="category-badge badge-edu">Educational & Utility Tools</span>
+                        <p style="font-weight: 400; color: #cbd5e1;">In addition, we build helpful and educational websites to make science and daily tools accessible:</p>
+                        <div class="project-links-grid">
+                            <a href="https://ahmedramyshafik.github.io/ohm/" target="_blank" class="btn-link btn-edu">
+                                ⚡ Ohm's Law Educational Tool
+                            </a>
+                            <a href="https://ahmedramyshafik.github.io/weather/" target="_blank" class="btn-link btn-edu">
+                                🌦️ Weather Forecast Web App
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -664,12 +888,12 @@
         <div class="interactive-section">
             <div class="interactive-title">
                 <span>⚡ Ahmed AI Mastery Quiz</span>
-                <span class="score-pill">Score: <span id="quizScore">0</span></span>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <span class="score-pill" id="quizStreakPill" style="border-color: var(--gold); color: var(--gold); background: rgba(245, 158, 11, 0.12);">Streak: 0 🔥</span>
+                    <span class="score-pill">Score: <span id="quizScore">0</span></span>
+                </div>
             </div>
-            <div id="quizContainer">
-                <p id="quizQuestion" style="margin-bottom:12px; font-weight:600; font-size:0.9em;"></p>
-                <div id="quizOptions"></div>
-            </div>
+            <div id="quizContainer"></div>
         </div>
 
         <div class="interactive-section">
@@ -758,54 +982,219 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
+        // Enhanced Ahmed AI Mastery Quiz
         const quizData = [
-            { q: "What year will Ahmed AI achieve its massive global breakthrough?", a: "2038", ops: ["2030", "2038", "2045"] },
-            { q: "Which tech figure is Ahmed aiming to outperform?", a: "Elon Musk", ops: ["Bill Gates", "Elon Musk", "Mark Zuckerberg"] },
-            { q: "What physical engineering achievements has Ahmed earned?", a: "Medals, Cups & Prototypes", ops: ["Certificates only", "Medals, Cups & Prototypes", "Online Badges"] }
+            {
+                q: "What milestone year will Ahmed AI achieve its massive global breakthrough?",
+                a: "2038",
+                ops: ["2030", "2038", "2045", "2050"],
+                info: "2038 marks Ahmed's 25th birthday and the launch of industrial-grade Ahmed AI technologies."
+            },
+            {
+                q: "Which tech figure is Ahmed aiming to outperform through relentless mastery?",
+                a: "Elon Musk",
+                ops: ["Bill Gates", "Elon Musk", "Mark Zuckerberg", "Jeff Bezos"],
+                info: "Ahmed's Strategic Vision sets out to surpass conventional limits and outperform Elon Musk."
+            },
+            {
+                q: "What physical engineering achievements has Ahmed already earned?",
+                a: "Medals, Cups & Hardware Prototypes",
+                ops: ["Online Badges Only", "Certificates Only", "Medals, Cups & Hardware Prototypes", "Theory Papers"],
+                info: "Ahmed has already won championship medals and cups, plus built a smart monorail and smart fan."
+            },
+            {
+                q: "Which of these is a smart hardware prototype engineered by Ahmed?",
+                a: "Smart Variable Fan & Monorail",
+                ops: ["Smart Variable Fan & Monorail", "Gasoline Drone", "VR Headset", "3D Food Printer"],
+                info: "Ahmed's portfolio includes a smart monorail system and a variable smart fan."
+            },
+            {
+                q: "Which educational physics tool is part of Ahmed AI's web projects?",
+                a: "Ohm's Law Educational Tool",
+                ops: ["Quantum Teleportation Sim", "Ohm's Law Educational Tool", "Rocket Fuel Mixer", "DNA Sequencer"],
+                info: "Alongside games and hardware, Ahmed built an Ohm's Law tool and a Weather Forecast app."
+            }
         ];
 
         let quizIndex = parseInt(localStorage.getItem('ahmed_quiz_idx')) || 0;
         let quizScore = parseInt(localStorage.getItem('ahmed_quiz_score')) || 0;
+        let quizCorrectCount = parseInt(localStorage.getItem('ahmed_quiz_correct')) || 0;
+        let quizStreak = parseInt(localStorage.getItem('ahmed_quiz_streak')) || 0;
+        let quizAnswered = false;
+
+        if (quizIndex > quizData.length) {
+            quizIndex = 0;
+            quizScore = 0;
+            quizCorrectCount = 0;
+            quizStreak = 0;
+        }
+
+        function updateQuizHeader() {
+            const scoreEl = document.getElementById('quizScore');
+            const streakEl = document.getElementById('quizStreakPill');
+            if (scoreEl) scoreEl.innerText = quizScore;
+            if (streakEl) streakEl.innerText = `Streak: ${quizStreak} 🔥`;
+        }
 
         function renderQuiz() {
-            const scoreEl = document.getElementById('quizScore');
-            if (scoreEl) scoreEl.innerText = quizScore;
-            
+            updateQuizHeader();
             const quizContainer = document.getElementById('quizContainer');
             if (!quizContainer) return;
 
+            quizContainer.innerHTML = '';
+
             if (quizIndex >= quizData.length) {
-                quizContainer.innerHTML = `
-                    <p style="color:var(--gold); font-weight:700; font-size:0.9em; margin-bottom:12px;">🏆 Challenge Completed! Perfect Score Mastered.</p>
-                    <button class="btn-action" onclick="resetQuiz()">Restart Quiz</button>
+                const accuracy = Math.round((quizCorrectCount / quizData.length) * 100);
+                let rank = "AI Recruit";
+                if (accuracy === 100) rank = "Grand Chief Engineer 🏆";
+                else if (accuracy >= 60) rank = "Senior Systems Architect ⚡";
+
+                const summary = document.createElement('div');
+                summary.className = 'quiz-summary-card';
+                summary.innerHTML = `
+                    <div class="quiz-rank-badge">${rank}</div>
+                    <p style="color:#ffffff; font-weight:700; font-size:1em; margin-bottom:4px;">Challenge Completed!</p>
+                    <p style="color:var(--text-sub); font-size:0.85em;">You answered ${quizCorrectCount} out of ${quizData.length} questions accurately.</p>
+                    <div class="quiz-stats-row">
+                        <div class="quiz-stat-box">
+                            <div class="quiz-stat-val" style="color:var(--gold);">${quizScore}</div>
+                            <div class="quiz-stat-lbl">Total Pts</div>
+                        </div>
+                        <div class="quiz-stat-box">
+                            <div class="quiz-stat-val" style="color:var(--cyan);">${accuracy}%</div>
+                            <div class="quiz-stat-lbl">Accuracy</div>
+                        </div>
+                        <div class="quiz-stat-box">
+                            <div class="quiz-stat-val" style="color:var(--green);">${quizCorrectCount}/${quizData.length}</div>
+                            <div class="quiz-stat-lbl">Correct</div>
+                        </div>
+                    </div>
                 `;
+
+                const restartBtn = document.createElement('button');
+                restartBtn.className = 'btn-action';
+                restartBtn.textContent = 'Play Again';
+                restartBtn.addEventListener('click', resetQuiz);
+                summary.appendChild(restartBtn);
+
+                quizContainer.appendChild(summary);
                 return;
             }
 
-            quizContainer.innerHTML = `
-                <p id="quizQuestion" style="margin-bottom:12px; font-weight:600; font-size:0.9em;"></p>
-                <div id="quizOptions"></div>
-            `;
-
+            quizAnswered = false;
             const q = quizData[quizIndex];
-            document.getElementById('quizQuestion').innerText = `Q${quizIndex + 1}: ${q.q}`;
-            const opsDiv = document.getElementById('quizOptions');
-            opsDiv.innerHTML = q.ops.map(o => `<button class="quiz-opt-btn" onclick="checkQuiz('${o}')">${o}</button>`).join('');
+            const progressPct = Math.round((quizIndex / quizData.length) * 100);
+
+            const metaBar = document.createElement('div');
+            metaBar.className = 'quiz-meta-bar';
+            metaBar.innerHTML = `<span>QUESTION ${quizIndex + 1} OF ${quizData.length}</span><span>${progressPct}% COMPLETE</span>`;
+
+            const track = document.createElement('div');
+            track.className = 'quiz-progress-track';
+            const fill = document.createElement('div');
+            fill.className = 'quiz-progress-fill';
+            fill.style.width = `${progressPct}%`;
+            track.appendChild(fill);
+
+            const questionEl = document.createElement('p');
+            questionEl.className = 'quiz-question-text';
+            questionEl.textContent = q.q;
+
+            const opsDiv = document.createElement('div');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.ops.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'quiz-opt-btn';
+
+                const badge = document.createElement('span');
+                badge.className = 'quiz-opt-letter';
+                badge.textContent = letters[idx] || (idx + 1);
+
+                const label = document.createElement('span');
+                label.textContent = opt;
+
+                btn.appendChild(badge);
+                btn.appendChild(label);
+                btn.addEventListener('click', () => handleQuizAnswer(opt, btn, opsDiv, feedbackArea, nextBtn));
+                opsDiv.appendChild(btn);
+            });
+
+            const feedbackArea = document.createElement('div');
+            feedbackArea.style.display = 'none';
+
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'btn-action';
+            nextBtn.style.display = 'none';
+            nextBtn.textContent = quizIndex + 1 < quizData.length ? 'Next Question →' : 'View Final Results 🏆';
+            nextBtn.addEventListener('click', () => {
+                quizIndex++;
+                localStorage.setItem('ahmed_quiz_idx', quizIndex);
+                renderQuiz();
+            });
+
+            quizContainer.appendChild(metaBar);
+            quizContainer.appendChild(track);
+            quizContainer.appendChild(questionEl);
+            quizContainer.appendChild(opsDiv);
+            quizContainer.appendChild(feedbackArea);
+            quizContainer.appendChild(nextBtn);
         }
 
-        function checkQuiz(ans) {
-            if (ans === quizData[quizIndex].a) quizScore += 100;
-            quizIndex++;
-            localStorage.setItem('ahmed_quiz_idx', quizIndex);
+        function handleQuizAnswer(selectedOpt, clickedBtn, opsDiv, feedbackArea, nextBtn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizData[quizIndex];
+            const isCorrect = selectedOpt === q.a;
+            const allBtns = opsDiv.querySelectorAll('.quiz-opt-btn');
+
+            allBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                const optText = q.ops[idx];
+                if (optText === q.a) {
+                    btn.classList.add('opt-correct');
+                } else if (btn === clickedBtn) {
+                    btn.classList.add('opt-wrong');
+                } else {
+                    btn.classList.add('opt-dimmed');
+                }
+            });
+
+            if (isCorrect) {
+                const streakBonus = quizStreak * 20;
+                const earned = 100 + streakBonus;
+                quizScore += earned;
+                quizCorrectCount++;
+                quizStreak++;
+                feedbackArea.className = 'quiz-feedback-box fb-correct';
+                feedbackArea.textContent = `✅ Correct! +${earned} pts${streakBonus > 0 ? ` (includes +${streakBonus} streak bonus)` : ''} — ${q.info}`;
+            } else {
+                quizStreak = 0;
+                feedbackArea.className = 'quiz-feedback-box fb-wrong';
+                feedbackArea.textContent = `❌ Not quite. Correct answer: ${q.a}. ${q.info}`;
+            }
+
             localStorage.setItem('ahmed_quiz_score', quizScore);
-            renderQuiz();
+            localStorage.setItem('ahmed_quiz_correct', quizCorrectCount);
+            localStorage.setItem('ahmed_quiz_streak', quizStreak);
+            updateQuizHeader();
+
+            feedbackArea.style.display = 'block';
+            nextBtn.style.display = 'inline-flex';
         }
 
         function resetQuiz() {
             quizIndex = 0;
             quizScore = 0;
+            quizCorrectCount = 0;
+            quizStreak = 0;
             localStorage.setItem('ahmed_quiz_idx', 0);
             localStorage.setItem('ahmed_quiz_score', 0);
+            localStorage.setItem('ahmed_quiz_correct', 0);
+            localStorage.setItem('ahmed_quiz_streak', 0);
             renderQuiz();
         }
         renderQuiz();
